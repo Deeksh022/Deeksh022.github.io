@@ -114,12 +114,18 @@ button:focus-visible {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
-  align-items: center;
+  align-items: start;
   gap: clamp(3rem, 8vw, 7rem);
   max-width: var(--max-w);
   min-height: 630px;
   margin: 0 auto;
   padding: 5.5rem var(--pad);
+}
+
+.hero__grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 
 .hero__content { position: relative; z-index: 1; }
@@ -177,18 +183,20 @@ button:focus-visible {
 .btn--lg { min-height: 54px; padding: 0.85rem 1.5rem; }
 
 .profile-card {
+  position: relative;
+  z-index: 1;
   width: min(100%, 340px);
   justify-self: center;
   padding: 12px;
   background: #e7e6dc;
   border: 1px solid var(--line);
   border-radius: 170px 170px 18px 18px;
-  transform: rotate(2deg);
+  transform: none;
   transition: transform 250ms ease, box-shadow 250ms ease;
 }
 
 .profile-card:hover {
-  transform: rotate(0) translateY(-5px);
+  transform: translateY(-5px);
   box-shadow: 0 18px 40px rgba(37, 41, 35, 0.12);
 }
 
