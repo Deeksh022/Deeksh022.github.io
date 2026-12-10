@@ -19,6 +19,51 @@ if (navToggle) {
   });
 }
 
+// Show the portrait when profile.jpg is present beside index.html.
+const profilePhoto = document.querySelector('.profile-photo__image');
+
+if (profilePhoto) {
+  const revealProfilePhoto = () => {
+    if (profilePhoto.naturalWidth > 0) {
+      profilePhoto.classList.add('is-loaded');
+      profilePhoto.closest('.profile-photo').classList.add('has-image');
+    }
+  };
+
+  profilePhoto.addEventListener('load', revealProfilePhoto);
+  revealProfilePhoto();
+}
+
+// Show project images when their files are added to project-images/.
+document.querySelectorAll('.project__image').forEach(image => {
+  const revealProjectImage = () => {
+    if (image.naturalWidth > 0) image.classList.add('is-loaded');
+  };
+
+  image.addEventListener('load', revealProjectImage);
+  revealProjectImage();
+});
+
+// Filter project cards by area.
+const projectFilters = document.querySelectorAll('.project-filter');
+const projects = document.querySelectorAll('.project[data-category]');
+
+projectFilters.forEach(button => {
+  button.addEventListener('click', () => {
+    const filter = button.dataset.filter;
+
+    projectFilters.forEach(filterButton => {
+      const isActive = filterButton === button;
+      filterButton.classList.toggle('is-active', isActive);
+      filterButton.setAttribute('aria-pressed', isActive);
+    });
+
+    projects.forEach(project => {
+      project.hidden = filter !== 'all' && project.dataset.category !== filter;
+    });
+  });
+});
+
 // ===========================
 // Scroll-triggered skill bar fill
 // ===========================
